@@ -975,7 +975,9 @@ html[data-nav-scrolled="1"] .header-github-pill {
 
 /* ===== Search Bar ===== */
 
-/* Search icon mixin - reusable via copy since we're in a single file */
+nav.navbar .navbar__search [class*="searchIcon_"] {
+  left: 8px;
+}
 
 /* Light theme navbar search */
 html[data-theme="light"] nav.navbar {
@@ -991,21 +993,6 @@ html[data-theme="light"] nav.navbar {
     background: var(--c-bg-elev) !important;
     border: 1px solid var(--c-sep) !important;
     box-shadow: none !important;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      -webkit-mask: url("/img/icons/search.svg") center/contain no-repeat;
-      mask: url("/img/icons/search.svg") center/contain no-repeat;
-      opacity: 0.9;
-      pointer-events: none;
-      background-color: var(--c-text);
-    }
   }
 
   :is(input.navbar__search-input, input[class*="searchInput_"]) {
@@ -1067,21 +1054,6 @@ html[data-theme="dark"] nav.navbar {
     background: var(--c-bg) !important;
     border: 1px solid var(--c-sep) !important;
     box-shadow: none !important;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      -webkit-mask: url("/img/icons/search.svg") center/contain no-repeat;
-      mask: url("/img/icons/search.svg") center/contain no-repeat;
-      opacity: 0.9;
-      pointer-events: none;
-      background-color: var(--c-text);
-    }
   }
 
   :is(input.navbar__search-input, input[class*="searchInput_"]) {
