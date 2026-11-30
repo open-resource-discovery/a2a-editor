@@ -9,7 +9,7 @@ const config = {
   title: "A2A Editor",
   tagline:
     "Analyze, validate, and interact with Agent-to-Agent (A2A) protocol agent cards. Connect to agents, inspect their capabilities, and test communication in real-time.",
-  favicon: "favicon-a2a-8f95e592.svg",
+  favicon: "img/a2a-icon.svg",
 
   url: process.env.SITE_URL || "https://open-resource-discovery.github.io",
   baseUrl,
@@ -41,26 +41,8 @@ const config = {
         rel: "icon",
         type: "image/svg+xml",
         sizes: "any",
-        href: `${baseUrl}favicon-a2a-8f95e592.svg`,
+        href: `${baseUrl}img/a2a-icon.svg`,
       },
-    },
-    {
-      tagName: "script",
-      attributes: {},
-      innerHTML: `(function () {
-  var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-  var mask = document.createElement("link");
-  mask.rel = "mask-icon";
-  mask.href = ${JSON.stringify(baseUrl)} + "a2a-safari-mask.svg";
-  function applySystemTheme() {
-    var dark = systemTheme.matches;
-    mask.setAttribute("color", dark ? "#ffffff" : "#2874d7");
-    mask.href = ${JSON.stringify(baseUrl)} + "a2a-safari-mask.svg?theme=" + (dark ? "dark" : "light");
-  }
-  applySystemTheme();
-  document.head.appendChild(mask);
-  systemTheme.addEventListener("change", applySystemTheme);
-})();`,
     },
     {
       tagName: "script",
