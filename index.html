@@ -3,7 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <link rel="icon" type="image/svg+xml" href="/a2a-icon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-a2a-8f95e592.svg" />
+    <script>
+      (function () {
+        var systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+        var mask = document.createElement("link");
+        mask.rel = "mask-icon";
+        mask.href = "%BASE_URL%" + "a2a-safari-mask.svg";
+        function applySystemTheme() {
+          var dark = systemTheme.matches;
+          mask.setAttribute("color", dark ? "#ffffff" : "#2874d7");
+          mask.href = "%BASE_URL%" + "a2a-safari-mask.svg?theme=" + (dark ? "dark" : "light");
+        }
+        applySystemTheme();
+        document.head.appendChild(mask);
+        systemTheme.addEventListener("change", applySystemTheme);
+      })();
+    </script>
     <title>A2A Playground</title>
     <meta
       name="description"

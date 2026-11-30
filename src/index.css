@@ -140,6 +140,13 @@
   }
 }
 
+.a2a-root .demo-hero-logo {
+  height: 4rem;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
 /* Custom scrollbar styling */
 @layer utilities {
   .scrollbar-thin {
