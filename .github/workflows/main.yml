@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["22", "24", "26"]
+        node-version: ["22.23.5", "24", "26"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           package-manager-cache: false
-          node-version: "26"
+          node-version: "22.23.5"
       - name: Install pinned npm for dependency policy
         run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
 
@@ -88,6 +88,18 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check packed library on minimum Node
+        run: |
+          set -euo pipefail
+          consumer_dir="$(mktemp -d)"
+          trap 'rm -rf "$consumer_dir"' EXIT
+          npm pack --ignore-scripts --json --pack-destination "$consumer_dir" > "$consumer_dir/pack.json"
+          tarball="$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8'))[0].filename" "$consumer_dir/pack.json")"
+          cd "$consumer_dir"
+          printf '%s\n' '{"name":"a2a-editor-consumer-check","version":"0.0.0","private":true,"type":"module"}' > package.json
+          npm install --ignore-scripts --engine-strict --strict-peer-deps --omit=dev "./$tarball"
+          node --input-type=module -e "for (const entry of ['', '/lite', '/viewer', '/editor', '/card-view']) await import('@open-resource-discovery/a2a-editor' + entry);"
 
   inclusive-language:
     name: Inclusive Language

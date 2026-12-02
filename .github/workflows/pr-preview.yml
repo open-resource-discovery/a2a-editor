@@ -49,7 +49,6 @@ jobs:
       - name: PR preview
         uses: open-resource-discovery/pr-preview-action@245fafc76cbc9b14ca2b6a2b61b9ca64b1d89c98 # main; shared action PR #30
         with:
-          fork: false
           target-repo: open-resource-discovery/pr-preview
           pages-base-url: https://open-resource-discovery.github.io/pr-preview
           umbrella-dir: a2a-editor
