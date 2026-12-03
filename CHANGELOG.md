@@ -5,7 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) rules.
 
-## [unreleased]
+## [[0.4.8](https://github.com/open-resource-discovery/a2a-editor/releases/tag/v0.4.8)] - 2026-12-03
+
+### Added
+
+- Added `npm run setup:hooks` to install Git hooks explicitly when npm lifecycle scripts are disabled ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Added CI coverage for Node 22, 24, and 26, plus a packed-consumer check that installs the library with strict engine and peer requirements and imports all five entry points ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Added a merge-triggered cleanup workflow for the five Renovate PRs superseded by [#187](https://github.com/open-resource-discovery/a2a-editor/pull/187).
+
+### Changed
+
+- Set the minimum supported Node version to `22.23.5` and npm to `10.9.9`. Library builds and npm releases use Node `22.23.5`; website builds, previews, and development tooling use the latest stable Node 26 patch. Node typings follow the supported Node 22 API ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Moved `@open-resource-discovery/specification` to development dependencies so its Node 24 requirement is no longer imposed on library consumers. Updated `ui-components` to `0.3.2` and aligned React and React DOM dependency ranges with the existing React 18/19 peer support ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Consolidated eligible dependency updates, including `react-resizable-panels` `4.27.0`, `react-router-dom` `7.18.7`, `tailwind-merge` `3.7.1`, and ORD specification types `1.17.2`. Updated Vite to `8.4.0`, Vitest to `5.1.2`, ESLint to `10.16.0`, Prettier to `3.10.1`, and related development and website dependencies; regenerated both lockfiles ([#187](https://github.com/open-resource-discovery/a2a-editor/pull/187)).
+- Updated the immutable `setup-node` and shared GitHub release-action pins ([#187](https://github.com/open-resource-discovery/a2a-editor/pull/187)).
+
+### Fixed
+
+- Made standalone asset preparation explicit in website start and build commands so it still runs when npm lifecycle scripts are disabled. Added a scoped Tinypool override for Docusaurus builds ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Aligned Playwright packages and the pinned CI container at `1.65.1` to prevent E2E failures caused by mismatched browser versions ([#187](https://github.com/open-resource-discovery/a2a-editor/pull/187)).
+
+### Security
+
+- Hardened dependency installs by disabling lifecycle scripts, enforcing strict peer resolution, and adding a two-day package-age gate. Repository development now requires npm `11.20.0` or newer ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Hardened GitHub Actions with immutable Action and Docker image pins, scoped job permissions, and CODEOWNERS coverage for CI, Docker, and installation policy ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Restricted releases to `main` and PR previews to same-repository pull requests; removed the privileged fork-preview worker ([#182](https://github.com/open-resource-discovery/a2a-editor/pull/182)).
+- Updated the DOMPurify override to `3.5.0`, upgraded TypeScript ESLint to `8.74.0` to resolve vulnerable minimatch dependencies, and refreshed the transitive `cross-spawn` dependency to `7.1.2` ([#187](https://github.com/open-resource-discovery/a2a-editor/pull/187)).
 
 ## [[0.4.7](https://github.com/open-resource-discovery/a2a-editor/releases/tag/v0.4.7)] - 2026-10-27
 
