@@ -34,13 +34,13 @@ $navbar-bg-blur: 12px;
 }
 
 :root {
-  --ifm-color-primary: #0098ff;
-  --ifm-color-primary-dark: #0089e6;
-  --ifm-color-primary-darker: #0081d9;
-  --ifm-color-primary-darkest: #006ab3;
-  --ifm-color-primary-light: #1aa3ff;
-  --ifm-color-primary-lighter: #27a8ff;
-  --ifm-color-primary-lightest: #4db8ff;
+  --ifm-color-primary: #2874d7;
+  --ifm-color-primary-dark: #2468c2;
+  --ifm-color-primary-darker: #2263b7;
+  --ifm-color-primary-darkest: #1c5196;
+  --ifm-color-primary-light: #3e82db;
+  --ifm-color-primary-lighter: #4889dd;
+  --ifm-color-primary-lightest: #689ee3;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
   --ifm-navbar-height: #{$navbar-height};
@@ -71,7 +71,7 @@ $navbar-bg-blur: 12px;
   --c-text: #1b242a;
   --c-text-strong: #0a0f12;
   --c-sep: #e7ecef;
-  --c-accent2: #0098ff;
+  --c-accent2: var(--ifm-color-primary);
   --bg-rgb: 255, 255, 255;
   --glass-alpha: 0.95;
   --nav-border-scrolled: rgba(0, 0, 0, 0.08);
@@ -96,13 +96,13 @@ $navbar-bg-blur: 12px;
 }
 
 [data-theme="dark"] {
-  --ifm-color-primary: #0098ff;
-  --ifm-color-primary-dark: #0089e6;
-  --ifm-color-primary-darker: #0081d9;
-  --ifm-color-primary-darkest: #006ab3;
-  --ifm-color-primary-light: #1aa3ff;
-  --ifm-color-primary-lighter: #27a8ff;
-  --ifm-color-primary-lightest: #4db8ff;
+  --ifm-color-primary: #2874d7;
+  --ifm-color-primary-dark: #2468c2;
+  --ifm-color-primary-darker: #2263b7;
+  --ifm-color-primary-darkest: #1c5196;
+  --ifm-color-primary-light: #3e82db;
+  --ifm-color-primary-lighter: #4889dd;
+  --ifm-color-primary-lightest: #689ee3;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
   --ifm-background-color: #1b1b1d;
 
@@ -112,7 +112,7 @@ $navbar-bg-blur: 12px;
   --c-text: #d9e2e6;
   --c-text-strong: #f4f7f8;
   --c-sep: #212a33;
-  --c-accent2: #0098ff;
+  --c-accent2: var(--ifm-color-primary);
   --bg-rgb: 15, 15, 15;
   --glass-alpha: 0.1;
   --nav-border-scrolled: rgba(255, 255, 255, 0.08);
@@ -176,7 +176,7 @@ body,
     justify-content: space-between;
 
     @include desktop {
-      padding: 0 var(--pad-x-lg);
+      padding: 0 var(--pad-x-lg) 0 0;
     }
   }
 
@@ -193,9 +193,8 @@ body,
     margin-right: 0;
 
     img {
-      width: 32px;
+      width: 24px;
       height: 24px;
-      display: block;
       object-fit: contain;
     }
   }
@@ -626,13 +625,9 @@ html:not([data-nav-scrolled="1"]) #__docusaurus {
     align-items: center;
 
     img {
-      width: 32px;
+      width: 24px;
       height: 24px;
-      display: block;
-
-      &:not(:first-child) {
-        display: none !important;
-      }
+      object-fit: contain;
     }
   }
 }
@@ -980,7 +975,9 @@ html[data-nav-scrolled="1"] .header-github-pill {
 
 /* ===== Search Bar ===== */
 
-/* Search icon mixin - reusable via copy since we're in a single file */
+nav.navbar .navbar__search [class*="searchIcon_"] {
+  left: 8px;
+}
 
 /* Light theme navbar search */
 html[data-theme="light"] nav.navbar {
@@ -996,21 +993,6 @@ html[data-theme="light"] nav.navbar {
     background: var(--c-bg-elev) !important;
     border: 1px solid var(--c-sep) !important;
     box-shadow: none !important;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      -webkit-mask: url("/img/icons/search.svg") center/contain no-repeat;
-      mask: url("/img/icons/search.svg") center/contain no-repeat;
-      opacity: 0.9;
-      pointer-events: none;
-      background-color: var(--c-text);
-    }
   }
 
   :is(input.navbar__search-input, input[class*="searchInput_"]) {
@@ -1072,21 +1054,6 @@ html[data-theme="dark"] nav.navbar {
     background: var(--c-bg) !important;
     border: 1px solid var(--c-sep) !important;
     box-shadow: none !important;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      -webkit-mask: url("/img/icons/search.svg") center/contain no-repeat;
-      mask: url("/img/icons/search.svg") center/contain no-repeat;
-      opacity: 0.9;
-      pointer-events: none;
-      background-color: var(--c-text);
-    }
   }
 
   :is(input.navbar__search-input, input[class*="searchInput_"]) {
@@ -1203,22 +1170,8 @@ nav.navbar :is(.navbar__search, [class*="searchbarContainer_"], [class*="searchB
 .hero-logo {
   height: 4rem;
   width: auto;
-}
-
-.hero-logo--light {
-  display: block;
-}
-
-.hero-logo--dark {
-  display: none;
-}
-
-[data-theme="dark"] .hero-logo--light {
-  display: none;
-}
-
-[data-theme="dark"] .hero-logo--dark {
-  display: block;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .hero-title {

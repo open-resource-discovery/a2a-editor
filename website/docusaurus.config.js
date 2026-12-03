@@ -36,6 +36,15 @@ const config = {
 
   headTags: [
     {
+      tagName: "link",
+      attributes: {
+        rel: "icon",
+        type: "image/svg+xml",
+        sizes: "any",
+        href: `${baseUrl}img/a2a-icon.svg`,
+      },
+    },
+    {
       tagName: "script",
       attributes: {},
       innerHTML: `window.bannerServerBaseUrl = ${JSON.stringify(process.env.BANNER_SERVER_BASE_URL || "")};`,
@@ -77,11 +86,10 @@ const config = {
       navbar: {
         title: "A2A Editor",
         logo: {
-          alt: "A2A Editor Logo",
-          src: "img/a2a-light.svg",
-          srcDark: "img/a2a-dark.svg",
-          width: 32,
-          height: 32,
+          alt: "A2A Protocol logo",
+          src: "img/a2a-icon.svg",
+          width: 24,
+          height: 24,
         },
         items: [
           {

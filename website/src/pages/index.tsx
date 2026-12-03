@@ -13,13 +13,11 @@ interface PredefinedAgent {
 }
 
 function HeroSection(): React.JSX.Element {
-  const lightLogo = useBaseUrl("/img/a2a-light.svg");
-  const darkLogo = useBaseUrl("/img/a2a-dark.svg");
+  const logo = useBaseUrl("/img/a2a-light.svg");
 
   return (
     <section className="hero-section">
-      <img src={lightLogo} alt="A2A Logo" className="hero-logo hero-logo--light" />
-      <img src={darkLogo} alt="A2A Logo" className="hero-logo hero-logo--dark" />
+      <img src={logo} alt="A2A Protocol logo" width={795} height={198} className="hero-logo" />
       <h1 className="hero-title">A2A Editor</h1>
       <p className="hero-description">
         Analyze, validate, and interact with Agent-to-Agent (A2A) protocol agent cards. Connect to agents, inspect their
