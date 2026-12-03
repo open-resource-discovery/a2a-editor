@@ -1,0 +1,33 @@
+name: Close consolidated Renovate PRs
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  close-renovate-prs:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.number == 187 &&
+      github.event.pull_request.head.ref == 'chore/consolidate-renovate-20261202' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Close superseded Renovate PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for pr in 174 175 176 177 180; do
+            state="$(gh pr view "$pr" --json state --jq '.state')"
+            if [ "$state" = "OPEN" ]; then
+              gh pr close "$pr"
+            fi
+          done
