@@ -53,7 +53,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
