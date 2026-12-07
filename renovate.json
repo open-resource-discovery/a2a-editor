@@ -7,7 +7,7 @@
     "docker:pinDigests"
   ],
   "semanticCommits": "enabled",
-  "enabledManagers": ["npm", "github-actions", "dockerfile"],
+  "enabledManagers": ["npm", "github-actions", "dockerfile", "nvm"],
   "branchPrefix": "deps/",
   "timezone": "Europe/Berlin",
   "schedule": ["every weekend"],
@@ -91,6 +91,41 @@
       "matchUpdateTypes": ["major"],
       "semanticCommitType": "chore",
       "automerge": false
+    },
+    {
+      "description": "Preserve the published library Node and npm minimums",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "matchFileNames": ["package.json"],
+      "enabled": false
+    },
+    {
+      "description": "Keep Node typings aligned with the supported Node 22 API",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@types/node"],
+      "matchFileNames": ["package.json"],
+      "allowedVersions": "<23"
+    },
+    {
+      "description": "Preserve React 18 and 19 support in library dependency ranges",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["react", "react-dom"],
+      "matchDepTypes": ["dependencies"],
+      "matchFileNames": ["package.json"],
+      "enabled": false
+    },
+    {
+      "description": "Keep exact minimum Node CI coverage and release runtime",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["node"],
+      "matchCurrentValue": "22.23.5",
+      "enabled": false
+    },
+    {
+      "description": "Use stable releases for the development and website runtime",
+      "matchManagers": ["nvm"],
+      "versioning": "npm",
+      "ignoreUnstable": true
     }
   ]
 }
