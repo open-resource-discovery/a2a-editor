@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) rules.
 
-## [Unreleased]
+## [unreleased]
+
+## [[0.4.9](https://github.com/open-resource-discovery/a2a-editor/releases/tag/v0.4.9)] - 2026-12-07
 
 ### Fixed
 
@@ -229,10 +231,3 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ## [0.1.0]
 
 Initial release of A2A Editor
-
-
-## [unreleased]
-
-## [[0.4.9](https://github.com/open-resource-discovery/a2a-editor/releases/tag/v0.4.9)] - 2026-12-07
-This release includes the changes below.
-
