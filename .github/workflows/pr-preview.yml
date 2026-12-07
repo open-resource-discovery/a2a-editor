@@ -25,9 +25,9 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           package-manager-cache: false
-          node-version: "26"
+          node-version-file: ".nvmrc"
       - name: Install pinned npm for dependency policy
-        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Build preview
         if: github.event.action != 'closed'

@@ -27,7 +27,7 @@
     "serialize-javascript": "7.1.4",
     "webpack-dev-server": "6.1.0",
     "@docusaurus/core": {
-      "tinypool": "2.1.2"
+      "tinypool": "2.2.0"
     }
   },
   "devDependencies": {
@@ -53,7 +53,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@12.2.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
