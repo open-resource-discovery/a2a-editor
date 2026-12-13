@@ -43,7 +43,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           package-manager-cache: false
-          node-version: "22.23.5"
+          node-version: "22.24.0"
           registry-url: ${{ vars.NPM_REGISTRY }}
 
       - name: Install pinned npm for dependency policy
@@ -124,7 +124,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: true # Needed by the release/push step
       - name: Create GitHub Release
-        uses: open-resource-discovery/github-release@1e7547b59bcc86d255218fea9b354e443f432001 # main
+        uses: open-resource-discovery/github-release@5db5dfe9bb3d8a8bb603ffb594714677f480950f # main
         with:
           ci-workflows: none
     permissions:
