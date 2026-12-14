@@ -117,7 +117,7 @@
     {
       "description": "Keep exact minimum Node CI coverage and release runtime",
       "matchManagers": ["github-actions"],
-      "matchPackageNames": ["node"],
+      "matchPackageNames": ["actions/node-versions"],
       "matchCurrentValue": "22.23.5",
       "enabled": false
     },
