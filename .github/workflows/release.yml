@@ -124,7 +124,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: true # Needed by the release/push step
       - name: Create GitHub Release
-        uses: open-resource-discovery/github-release@5db5dfe9bb3d8a8bb603ffb594714677f480950f # main
+        uses: open-resource-discovery/github-release@f43da457dceb494012526e0631eb9234aa5dc4c9 # main
         with:
           ci-workflows: none
     permissions:
