@@ -115,11 +115,12 @@
       "enabled": false
     },
     {
-      "description": "Keep exact minimum Node CI coverage and release runtime",
+      "description": "Keep library CI and release runtimes on stable Node 22 releases",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["actions/node-versions"],
-      "matchCurrentValue": "22.23.5",
-      "enabled": false
+      "matchCurrentValue": "/^22\\./",
+      "allowedVersions": "^22.0.0",
+      "ignoreUnstable": true
     },
     {
       "description": "Use stable releases for the development and website runtime",
