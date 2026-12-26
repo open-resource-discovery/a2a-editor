@@ -144,10 +144,10 @@
     "tailwind-merge": "3.7.3",
     "uuid": "14.0.3",
     "zod": "4.6.7",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "overrides": {
-    "dompurify": "3.5.1",
+    "dompurify": "3.5.2",
     "fflate": "0.8.4",
     "@tailwindcss/typography": {
       "postcss-selector-parser": "7.2.1"
@@ -176,7 +176,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-react-refresh": "0.5.8",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "husky": "9.1.7",
     "is-ci": "4.1.0",
     "jsdom": "31.3.0",
